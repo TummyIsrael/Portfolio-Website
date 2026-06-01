@@ -1,26 +1,425 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #010101;
+  --foreground: #ffffff;
+  --accent: #10b981;
+  --accent-secondary: #3b82f6;
+  --accent-purple: #8b5cf6;
+  --accent-glow: rgba(16, 185, 129, 0.2);
+  
+  /* Premium Easing Functions */
+  --ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  * {
+    @apply border-white/5;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+    @apply antialiased;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-geist-sans), sans-serif;
+    overflow-x: hidden;
+    position: relative;
+    isolation: isolate;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: #000;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* --- Enhanced Glassmorphism --- */
+
+.glass {
+  background: rgba(255, 255, 255, 0.015);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  
+  background-image: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    transparent 40%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  
+  transition: all 0.8s var(--ease-expo);
+  will-change: transform, background, border-color;
+}
+
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  transform: translateY(-12px) scale(1.02);
+  box-shadow: 
+    0 30px 60px -15px rgba(0, 0, 0, 0.6),
+    0 0 40px var(--accent-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 767px) {
+  .glass-card:hover {
+    transform: none;
+  }
+}
+
+@media (hover: none) {
+  .glass-card:hover {
+    transform: none;
+  }
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* --- Advanced Interactions --- */
+
+button, a {
+  transition: all 0.4s var(--ease-expo);
+}
+
+button:active, a:active {
+  opacity: 0.6 !important;
+  transform: scale(0.95) translateY(2px) !important;
+  transition: all 0.1s var(--ease-expo);
+}
+
+.img-smooth {
+  transition: transform 1.8s var(--ease-expo), filter 1.2s var(--ease-expo);
+  will-change: transform, filter;
+}
+
+/* --- Premium Scrollbar --- */
+
+::-webkit-scrollbar { 
+  width: 6px; 
+}
+
+::-webkit-scrollbar-track { 
+  background: #0a0a0a; 
+}
+
+::-webkit-scrollbar-thumb { 
+  background: linear-gradient(180deg, #1a1a1a, #2a2a2a); 
+  border-radius: 10px;
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover { 
+  background: linear-gradient(180deg, var(--accent), #059669);
+}
+
+/* --- Text Effects --- */
+
+.text-gradient {
+  background: linear-gradient(135deg, #fff 0%, #888 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.8) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s linear infinite;
+}
+
+/* --- Complex Keyframe Animations --- */
+
+@keyframes grid-pan {
+  0% { 
+    background-position: 0 0; 
+    opacity: 0.12;
+  }
+  50% {
+    opacity: 0.08;
+  }
+  100% { 
+    background-position: 100% 100%; 
+    opacity: 0.12;
+  }
+}
+
+@keyframes orb {
+  0%, 100% { 
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 0.1;
+  }
+  33% { 
+    transform: translate(5vw, 12vh) rotate(8deg) scale(1.15);
+    opacity: 0.15;
+  }
+  66% { 
+    transform: translate(-3vw, 6vh) rotate(-6deg) scale(0.9);
+    opacity: 0.08;
+  }
+}
+
+.animate-orb {
+  animation: orb 25s infinite ease-in-out;
+  will-change: transform, opacity;
+}
+
+.animate-orb-reverse {
+  animation: orb 30s infinite ease-in-out reverse;
+  animation-delay: -8s;
+}
+
+.animate-orb-slow {
+  animation: orb 35s infinite ease-in-out;
+  animation-delay: -15s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-100vh) translateX(20px);
+    opacity: 0.6;
+  }
+}
+
+@keyframes grain {
+  0%, 100% { 
+    transform: translate(0, 0); 
+  }
+  10% { 
+    transform: translate(-5%, -10%); 
+  }
+  30% { 
+    transform: translate(3%, -15%); 
+  }
+  50% { 
+    transform: translate(12%, 9%); 
+  }
+  70% { 
+    transform: translate(9%, 4%); 
+  }
+  90% { 
+    transform: translate(-1%, 7%); 
+  }
+}
+
+.animate-grain {
+  animation: grain 8s steps(10) infinite;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes borderRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes tickerOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes tickerIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* --- Custom Cursor (Optional Enhancement) --- */
+
+.cursor-glow {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.4), transparent);
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: screen;
+  transition: transform 0.2s ease;
+}
+
+/* --- Magnetic Button Effect --- */
+
+.magnetic-button {
+  transition: transform 0.3s var(--ease-expo);
+  will-change: transform;
+}
+
+/* --- Perspective Cards --- */
+
+.perspective-card {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+.perspective-card:hover {
+  transform: rotateY(5deg) rotateX(-5deg);
+}
+
+/* --- Loading States --- */
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(16, 185, 129, 0.6);
+  }
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* --- Reveal Animations on Scroll --- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: all 0.8s var(--ease-expo);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- Text Stroke Effect --- */
+
+.text-stroke {
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.1);
+  -webkit-text-fill-color: transparent;
+  transition: all 0.5s var(--ease-expo);
+}
+
+.text-stroke:hover {
+  -webkit-text-fill-color: white;
+}
+
+/* --- Accessibility Improvements --- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Focus visible for keyboard navigation */
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* --- Utility Classes --- */
+
+.backdrop-blur-intense {
+  backdrop-filter: blur(40px) saturate(200%);
+  -webkit-backdrop-filter: blur(40px) saturate(200%);
+}
+
+.shadow-glow {
+  box-shadow: 0 0 40px rgba(16, 185, 129, 0.3);
+}
+
+.shadow-glow-lg {
+  box-shadow: 0 0 80px rgba(16, 185, 129, 0.4);
 }
